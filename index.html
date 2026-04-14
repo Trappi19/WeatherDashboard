@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Weather Dashboard</title>
+</head>
+<body>
+    <main class="app-shell">
+        <section class="panel glass">
+            <h1>Weather Dashboard</h1>
+            <p class="subtitle">Meteo en direct avec Open-Meteo</p>
+
+            <form id="searchForm" class="search-row">
+                <div class="search-input-wrap">
+                    <input id="cityInput" type="text" placeholder="Ex: Paris, Lyon, Tokyo" autocomplete="off" required>
+                    <div id="citySuggestions" class="suggestions-panel" hidden></div>
+                </div>
+                <button type="submit">Rechercher</button>
+            </form>
+
+            <p id="errorEl" class="error" hidden></p>
+
+            <div class="city-head">
+                <h2 id="cityName">Ville</h2>
+                <p id="metaInfo" class="meta"></p>
+            </div>
+
+            <div class="metrics">
+                <article class="metric-card">
+                    <p>Temperature</p>
+                    <strong id="tempNow">--°C</strong>
+                </article>
+                <article class="metric-card">
+                    <p>Ressenti</p>
+                    <strong id="feelNow">--°C</strong>
+                </article>
+                <article class="metric-card">
+                    <p>Humidite</p>
+                    <strong id="humidityNow">--%</strong>
+                </article>
+                <article class="metric-card">
+                    <p>Vent</p>
+                    <strong id="windNow">-- km/h</strong>
+                </article>
+            </div>
+
+            <p id="weatherLabel" class="weather-label">--</p>
+        </section>
+
+        <section class="panel chart-panel">
+            <h3>Prochaines 24h</h3>
+            <canvas id="temperatureChart" aria-label="Evolution de la temperature sur 24 heures" role="img"></canvas>
+        </section>
+    </main>
+
+    <script src="node_modules/axios/dist/axios.min.js"></script>
+    <script src="node_modules/chart.js/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
